@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <!-- To widzi Google w wynikach wyszukiwania -->
+    <title>IP: fabiamc.falixsrv.me - Serwer Minecraft Galeria</title>
+    <meta name="description" content="Zobacz zdjęcia z serwera Minecraft fabiamc.falixsrv.me. Oficjalna galeria zdjęć serwera.">
+    <meta name="keywords" content="Minecraft, serwer, fabiamc.falixsrv.me, zdjęcia z serwera">
+
+    <style>
+        body { text-align: center; font-family: sans-serif; background: #121212; color: white; }
+        .gallery-container { margin-top: 50px; }
+        img { max-width: 80%; height: auto; border: 5px solid #333; box-shadow: 0 0 20px rgba(0,255,0,0.2); }
+        .controls { margin-top: 20px; }
+        button { font-size: 24px; padding: 10px 30px; cursor: pointer; background: #55a630; color: white; border: none; border-radius: 5px; font-weight: bold; }
+        button:hover { background: #2b9348; }
+        .ip-info { font-size: 1.5rem; color: #55a630; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="gallery-container">
+        <h1 class="ip-info">IP: fabiamc.falixsrv.me</h1>
+        <p>Serwer Minecraft - Galeria Zdjęć</p>
+
+        <!-- Ważne dla Google: Atrybut src i alt zostaną zmienione przez skrypt -->
+        <img id="wyswietlacz" src="zdjecie.png" alt="IP: fabiamc.falixsrv.me Minecraft serwer zdjęcie 1">
+        
+        <div class="controls">
+            <button onclick="zmien(-1)">«</button>
+            <button onclick="zmien(1)">»</button>
+        </div>
+        <p id="numer">Zdjęcie 1 z 10</p>
+    </div>
+
+    <script>
+        let aktualnyNumer = 1;
+        const totalZdjec = 10;
+        const obrazek = document.getElementById('wyswietlacz');
+        const opis = document.getElementById('numer');
+        const frazaKluczowa = "IP: fabiamc.falixsrv.me Minecraft serwer";
+
+        function zmien(kierunek) {
+            aktualnyNumer += kierunek;
+
+            if (aktualnyNumer > totalZdjec) aktualnyNumer = 1;
+            if (aktualnyNumer < 1) aktualnyNumer = totalZdjec;
+
+            let nazwaPliku = (aktualnyNumer === 1) ? "zdjecie.png" : "zdjecie" + aktualnyNumer + ".png";
+            
+            obrazek.src = nazwaPliku;
+            // Google czyta ten tekst przy każdym zdjęciu:
+            obrazek.alt = frazaKluczowa + " zdjęcie nr " + aktualnyNumer;
+            opis.innerText = "Zdjęcie " + aktualnyNumer + " z 10";
+        }
+    </script>
+
+</body>
+</html>
